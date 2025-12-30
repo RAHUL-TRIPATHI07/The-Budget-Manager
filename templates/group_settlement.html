@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Settlement - {{ group.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+      <!-- === UNIFIED NAVBAR === -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('dashboard') }}">💰 Budget Manager</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('transactions') }}">Transactions</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link text-white active" href="{{ url_for('reports') }}">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('groups') }}">Groups</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a class="nav-link text-white me-3" href="{{ url_for('notifications') }}">
+                        🔔 Notifications 
+                        {% if pending_invites_count > 0 %}
+                            <span class="badge bg-danger">{{ pending_invites_count }}</span>
+                        {% endif %}
+                    </a>
+                    <a class="btn btn-danger btn-sm" href="{{ url_for('logout') }}">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2>Settlement for "{{ group.name }}"</h2>
+        <p class="text-muted">This page shows the simplest way for everyone to settle their debts.</p>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                How Balances Are Calculated
+            </div>
+            <div class="card-body">
+                <p>The final balance for each person is calculated as: <strong>(Total Amount They Paid) - (Their Share of All Bills)</strong>.</p>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Total Paid</th>
+                            <th>Share Owed</th>
+                            <th>Final Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in explanation %}
+                        <tr>
+                            <td>{{ item.user }}</td>
+                            <td class="text-success">+ ₹{{ "%.2f"|format(item.paid) }}</td>
+                            <td class="text-danger">- ₹{{ "%.2f"|format(item.owed) }}</td>
+                            <td>
+                                {% if item.balance > 0 %}
+                                    <span class="fw-bold text-success">Gets back ₹{{ "%.2f"|format(item.balance) }}</span>
+                                {% elif item.balance < 0 %}
+                                    <span class="fw-bold text-danger">Owes ₹{{ "%.2f"|format(item.balance|abs) }}</span>
+                                {% else %}
+                                    <span class="fw-bold text-secondary">Is Settled</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                 <div class="card">
+                    <div class="card-header">Who Pays Whom (Simplified)</div>
+                    <ul class="list-group list-group-flush">
+                         {% if settlements %}
+                            {% for settlement in settlements %}
+                                <li class="list-group-item">
+                                    <strong>{{ settlement.from_user }}</strong> pays <strong>{{ settlement.to_user }}</strong> an amount of <strong>₹{{ "%.2f"|format(settlement.amount) }}</strong>.
+                                </li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="list-group-item text-center">Everyone is settled up!</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+         <div class="text-center mt-4">
+            <a href="{{ url_for('group_detail', group_id=group.id) }}" class="btn btn-primary">Back to Group Details</a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        &copy; 2025 Budget Manager | Made with ❤️ using Flask
+    </div>
+</body>
+</html>

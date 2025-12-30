@@ -8,17 +8,41 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-
-    <!-- Navbar -->
+    
+       <!-- === UNIFIED NAVBAR === -->
     <nav class="navbar navbar-expand-lg">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ url_for('dashboard') }}">💰 Budget Manager</a>
-            <div class="ms-auto">
-                <a class="btn btn-danger btn-sm" href="{{ url_for('logout') }}">Logout</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('transactions') }}">Transactions</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link text-white active" href="{{ url_for('reports') }}">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('groups') }}">Groups</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a class="nav-link text-white me-3" href="{{ url_for('notifications') }}">
+                        🔔 Notifications 
+                        {% if pending_invites_count > 0 %}
+                            <span class="badge bg-danger">{{ pending_invites_count }}</span>
+                        {% endif %}
+                    </a>
+                    <a class="btn btn-danger btn-sm" href="{{ url_for('logout') }}">Logout</a>
+                </div>
             </div>
         </div>
     </nav>
-
     <!-- Add Transaction Form -->
     <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
         <div class="card p-4 shadow-lg" style="max-width: 500px; width: 100%;">

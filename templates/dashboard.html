@@ -9,12 +9,37 @@
 </head>
 <body>
 
-    <!-- Navbar -->
+          <!-- === UNIFIED NAVBAR === -->
     <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="/">💰 Budget Manager</a>
-            <div class="ms-auto">
-                <a class="btn btn-danger btn-sm" href="{{ url_for('logout') }}">Logout</a>
+            <a class="navbar-brand fw-bold" href="{{ url_for('dashboard') }}">💰 Budget Manager</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('transactions') }}">Transactions</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link text-white active" href="{{ url_for('reports') }}">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{{ url_for('groups') }}">Groups</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a class="nav-link text-white me-3" href="{{ url_for('notifications') }}">
+                        🔔 Notifications 
+                        {% if pending_invites_count > 0 %}
+                            <span class="badge bg-danger">{{ pending_invites_count }}</span>
+                        {% endif %}
+                    </a>
+                    <a class="btn btn-danger btn-sm" href="{{ url_for('logout') }}">Logout</a>
+                </div>
             </div>
         </div>
     </nav>
@@ -25,7 +50,16 @@
         <div class="row mt-4 justify-content-center">
             <div class="col-md-4">
                 <a href="{{ url_for('add_transaction') }}" class="btn btn-primary w-100 mb-3">➕ Add Transaction</a>
-                <a href="{{ url_for('transactions') }}" class="btn btn-secondary w-100">📊 View Transactions</a>
+                <a href="{{ url_for('transactions') }}" class="btn btn-secondary w-100 mb-3">📊 View Transactions</a>
+                <a href="{{ url_for('reports') }}" class="btn btn-info w-100 mb-3">📈 View Expense Chart</a>
+                
+                <!-- === NEW BUTTON FOR BILL SPLITTING === -->
+                <a href="{{ url_for('groups') }}" class="btn btn-warning w-100 mb-3">🧑‍🤝‍🧑 Manage Groups & Split Bills</a>
+                <!-- ===================================== -->
+
+                <form method="POST" action="{{ url_for('connect_bank') }}">
+                    <button type="submit" class="btn btn-success w-100 mb-3">🔗 Fetch Bank Data</button>
+                </form>
             </div>
         </div>
     </div>
@@ -37,3 +71,4 @@
 
 </body>
 </html>
+
