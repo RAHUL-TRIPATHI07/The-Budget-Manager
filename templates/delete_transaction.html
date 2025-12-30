@@ -1,0 +1,16 @@
+<div class="container mt-4">
+    <h2>Delete Transaction</h2>
+    <p>Are you sure you want to delete this transaction?</p>
+
+    <ul>
+        <li><strong>Amount:</strong> {{ txn.amount }}</li>
+        <li><strong>Category:</strong> {{ txn.category }}</li>
+        <li><strong>Note:</strong> {{ txn.note }}</li>
+        <li><strong>Date:</strong> {{ txn.date.strftime("%Y-%m-%d %H:%M") }}</li>
+    </ul>
+
+    <form method="POST">
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{{ url_for('transactions') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
